@@ -7,7 +7,7 @@ sudo apt install python3-openpyxl
 
 JSON 文件格式
 {
-    "LONG" : {
+    "LONG": {
         "BABA": cost, /* 开仓成本包括手续费, 一个正数 */
         ...
     },
@@ -22,13 +22,14 @@ python3 tax-futu.py 2023-Futu-Trading.xlsx 20221230 2022.json
 python3 tax-futu.py 2024-Futu-Trading.xlsx 20231229 2023.json
  第一个参数, 富途的流水文件
  第二个参数, 去年年底日期, 注意每年都不一样
- 第三个参数, 年初时持仓的各股票成本/开仓收入, JSON 文件
+ 第三个参数, 年初时持仓的各股票多头成本/空头开仓收入, JSON 文件
 '''
 import json, sys, pprint
 import openpyxl
 
 with open(sys.argv[3]) as fp:
-    init_long = json.load(fp)["LONG"] # 暂没有以 SHORT 持仓隔年的例子
+    init = json.load(fp)
+    init_long = init["LONG"] # 暂没有以 SHORT 持仓隔年的例子
     init_long_keys = list(init_long.keys())
     init_long_keys.sort()
 
@@ -131,5 +132,9 @@ for record in sorted(records, key=lambda foo:foo[0]): # 富途的流水单并不
     else:
         print(record)
 
+print("年末持仓")
 pprint.pprint(start)
+
+print()
+print("交易盈亏")
 print(Realized_Gain)
