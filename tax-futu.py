@@ -67,7 +67,7 @@ Realized_Gain = {
 sheet = workbook['证券-交易流水']
 records = []
 for row in sheet.iter_rows(min_row=2):
-    records.append([row[0].value, row[4].value, row[6].value, row[8].value, int(float(row[9].value)), float(row[13].value)])
+    records.append([row[0].value, row[4].value, row[6].value, row[8].value, abs(int(float(row[9].value))), float(row[13].value)])
     # 时间, 代码, 方向, 币种, 数量, 变动金额
 
 for record in sorted(records, key=lambda foo:foo[0]): # 富途的流水单并不完全是时间顺序的...困惑
