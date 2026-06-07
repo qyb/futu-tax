@@ -20,6 +20,7 @@ JSON 文件格式
 python3 tax-futu.py 2022-Futu-Trading.xlsx 20211231 init.json
 python3 tax-futu.py 2023-Futu-Trading.xlsx 20221230 2022.json
 python3 tax-futu.py 2024-Futu-Trading.xlsx 20231229 2023.json
+python3 tax-futu.py 2025-Futu-Trading.xlsx 20241231 2024.json
  第一个参数, 富途的流水文件
  第二个参数, 去年年底日期, 注意每年都不一样
  第三个参数, 年初时持仓的各股票多头成本/空头开仓收入, JSON 文件
